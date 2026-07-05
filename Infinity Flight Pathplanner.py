@@ -38,18 +38,14 @@ centre_lon = gps.lon / 1e7
 print(f"Pattern centre: {centre_lat:.6f}, {centre_lon:.6f}")
 
 # Generate waypoints in GPS coordinates directly
+# Generate waypoints in GPS coordinates directly
 def generate_waypoints(no, sp, centre_lat, centre_lon):
-    t = np.linspace(0, 2*np.pi, no)
+    t = np.linspace(0, 2*np.pi, no, endpoint=False)
     R = 6371000
-    
-    # Lemniscate in meters
     x = (sp * np.cos(t)) / (1 + np.sin(t)**2)
     y = (sp * np.cos(t) * np.sin(t)) / (1 + np.sin(t)**2)
-    
-    # Convert meters offset to GPS
-    lat = centre_lat + (x / R) * (180 / np.pi)
-    lon = centre_lon + (y / (R * np.cos(centre_lat * np.pi / 180))) * (180 / np.pi)
-    
+    lat = centre_lat + (y / R) * (180 / np.pi)
+    lon = centre_lon + (x / (R * np.cos(centre_lat * np.pi / 180))) * (180 / np.pi)
     return lat, lon
 
 lat_positions, lon_positions = generate_waypoints(30, 300, centre_lat, centre_lon)
